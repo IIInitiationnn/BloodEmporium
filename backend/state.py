@@ -105,9 +105,9 @@ TODO
 class StateProcess(Process):
     # verified => timing verified through footage
     VISUAL_UPDATE_TIME = 0.5 # verified, time for visual updates in bloodweb to come through
-    NODE_CLAIM_TIME = 0.5 # verified
-    LEVEL_GEN_TIME = 2 # verified - closer to 1.5 at worst case (bloodweb level 50) tbh but extra wait is good in case new level screen is randomly slow
-    AUTO_PURCHASE_NODE_TIME = 0.25 # verified
+    NODE_CLAIM_TIME = 0.33 # verified
+    LEVEL_GEN_TIME = 1.5 # verified - closer to 1.5 at worst case (bloodweb level 50) tbh but extra wait is good in case new level screen is randomly slow
+    AUTO_PURCHASE_NODE_TIME = 0.33 # verified
     RETRY_TIME = 1
 
     def __init__(self, pipe: Pipe, args):
@@ -117,7 +117,8 @@ class StateProcess(Process):
 
     def wait(self, grab_time: float, num_nodes_claimed: int, slow: bool):
         time_since_grab = time.time() - grab_time
-        wait_time = (StateProcess.VISUAL_UPDATE_TIME if slow else 0) + StateProcess.NODE_CLAIM_TIME * num_nodes_claimed
+        # NODE_CLAIM_TIME but because of time for mouse to move, click, move (min 50ms each) i think we can shorten
+        wait_time = (StateProcess.VISUAL_UPDATE_TIME if slow else 0) + StateProcess.NODE_CLAIM_TIME * num_nodes_claimed - 0.15
         if time_since_grab < wait_time:
             time.sleep(wait_time - time_since_grab)
 
@@ -125,7 +126,9 @@ class StateProcess(Process):
         time.sleep(1) # 1 sec to clear out until new level screen
         self.click()
 
-        time.sleep(StateProcess.LEVEL_GEN_TIME)
+        # with the bloodweb visual updates (art chapter), it now generates the bloodweb even with a window blocking
+        # them subtracted further 0.05 for click time
+        time.sleep(StateProcess.LEVEL_GEN_TIME - 1.05)
 
     def click_node(self):
         if self.interaction == "press":
@@ -166,17 +169,17 @@ class StateProcess(Process):
             self.mouse_down()
             time.sleep(0.5)
             self.mouse_up()
-        # 2.5 secs to clear out until new level screen + time per node (250ms) as specified below:
+        # time per node (250ms) as specified below:
         # when entity is also claiming nodes it can be twice as fast (if not more) but worst case twice as fast since 2 nodes removed at once
         # 6 nodes (levels 1-11 bar 10) we'll assume worst case speed
         # anything more than 6 nodes can be assumed to be double speed, so itll be
         # num nodes    1 2 3 4 5 6 7   8 9   10
         # timing nodes 1 2 3 4 5 6 6.5 7 7.5 8
         timing_nodes = min(num_nodes, 6) + max(num_nodes - 6, 0) * 0.5
-        time.sleep(2.5 + timing_nodes * StateProcess.AUTO_PURCHASE_NODE_TIME)
+        time.sleep(timing_nodes * StateProcess.AUTO_PURCHASE_NODE_TIME)
 
         self.move_to(1, 1)
-        time.sleep(StateProcess.LEVEL_GEN_TIME)
+        time.sleep(StateProcess.LEVEL_GEN_TIME - 0.15) # -0.05 * 3 for move click move
 
         # move mouse again in case it didn't the first time
         self.move_to(1, 1, False)
