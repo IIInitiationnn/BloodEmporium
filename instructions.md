@@ -36,12 +36,13 @@ remove torch/lib/dnnl.lib
 - update app version if necessary
 
 # Model Training
-1. gather training images and name `<batch>.<descriptor> (number)`
+1. gather training images and name images `<batch>.<descriptor> (number)`
 2. move `compress.py` to batch folder and run (linux) to reduce file size
 3. copy to `batch <batch> <nodes/edges> compressed/images` for both nodes and edges
-4. run (windows) `python predict.py --nodes` and `python3 predict.py --edges` with latest models to generate annotations etc
-5. add to roboflow in 80-20 training-validation split and edit if necessary
-6. follow the below
+4. edit `predict.py`, `nodedetect.py`, `edgedetect.py` to point to correct batch, correct models etc
+5. run (windows) `python predict.py --nodes` and `python3 predict.py --edges` with latest models to generate annotations etc
+6. add to roboflow in 80-20 training-validation split and edit if necessary
+7. follow the below
 
 ## YOLOv8 Node Detection
 - download from roboflow in yolov8 format to `Blood Emporium Node Detection/datasets`
@@ -57,7 +58,7 @@ remove torch/lib/dnnl.lib
 ## YOLOv5-OBB Edge Detection
 - download from roboflow in yolov5-obb format to `Blood Emporium Edge Detection/datasets`, naming folder `roboflow/`
 -   there is a `main.py` file that could be used, update this note if i use it in future
-- navigate to `node-detector`
+- navigate to `Blood Emporium Edge Detection`
 - `.\venv\Scripts\activate`
 - `cd yolov5_obb`
 - `$env:PYTORCH_CUDA_ALLOC_CONF="max_split_size_mb:1024"`
@@ -68,3 +69,5 @@ remove torch/lib/dnnl.lib
   - to resume, add `--resume`
 - copy model from `runs/train` to update model from `Blood Emporium/assets/models`, as well as the prediction model in `node-detector`: `edges v<version> (exp<run>)`
   - run `python main_edge.py` in `node-detector` to verify validity (need to change model name in `edgedetect.py`)
+
+https://www.reddit.com/r/computervision/comments/1k78qpm/model_training_retraining_vs_continuation/

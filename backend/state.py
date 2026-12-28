@@ -44,8 +44,10 @@ https://github.com/ultralytics/yolov5/issues/6948#issuecomment-1075528897
 venv/Lib/site-packages/torch/nn/modules/upsampling.py Class BasePredictor self.args.verbose = False
 
 TODOs
-- included profiles immutable (https://discord.com/channels/1016471051187802333/1205957357763301456)
-- issues with black smokey pack (https://discord.com/channels/1016471051187802333/1208286052054470676)
+- atomic saves
+- issues with my own custom icon pack - more training data
+- issues with black smokey pack (https://discord.com/channels/1016471051187802333/1208286052054470676) - more training data
+- issues with vanilla even - just the snowy background interfering badly
 - reorder steve and nancy perks between ash and yui instead of being in generic position
 - put path in settings under "custom icons" checkbox so vanilla users dont have to do anything
 - train bp balance ocr (maybe easyocr quicker?)
@@ -62,7 +64,6 @@ TODOs
 - shift selection and unselection
 - maybe undo and redo last selection buttons at bottom
 - "you have unsaved changes" next to save button - profiles, settings
-- summary on items obtained by the application (aware only)
 """
 
 # https://stackoverflow.com/questions/19425736/how-to-redirect-stdout-and-stderr-to-logger-in-python
@@ -105,9 +106,9 @@ TODO
 class StateProcess(Process):
     # verified => timing verified through footage
     VISUAL_UPDATE_TIME = 0.5 # verified, time for visual updates in bloodweb to come through
-    NODE_CLAIM_TIME = 0.33 # verified
-    LEVEL_GEN_TIME = 1.5 # verified - closer to 1.5 at worst case (bloodweb level 50) tbh but extra wait is good in case new level screen is randomly slow
-    AUTO_PURCHASE_NODE_TIME = 0.33 # verified
+    NODE_CLAIM_TIME = 0.35 # verified
+    LEVEL_GEN_TIME = 1.75 # verified - closer to 1.5 at worst case (bloodweb level 50) tbh but extra wait is good in case new level screen is randomly slow
+    AUTO_PURCHASE_NODE_TIME = 0.35 # verified
     RETRY_TIME = 1
 
     def __init__(self, pipe: Pipe, args):
@@ -605,7 +606,7 @@ class StateProcess(Process):
                                       True, False))
 
 class State:
-    version = "v1.2.23"
+    version = "v1.2.24"
     pyautogui.FAILSAFE = False
     pyautogui.PAUSE = 0.05
     # pydirectinput.FAILSAFE = False
