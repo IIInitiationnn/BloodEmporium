@@ -904,7 +904,9 @@ if __name__ == "__main__":
     main_emitter = Emitter(main_pipe)
 
     app = QApplication([])
-    splash = QSplashScreen(QPixmap(Icons.app_splash))
+    splash_pixmap = QPixmap(Icons.splash)
+    splash_pixmap.setDevicePixelRatio(app.primaryScreen().devicePixelRatio())
+    splash = QSplashScreen(splash_pixmap)
     splash.show()
 
     window = MainWindow(state_pipe, main_emitter, len(sys.argv) > 1 and "--dev" in sys.argv)

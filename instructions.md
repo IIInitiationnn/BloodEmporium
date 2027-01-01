@@ -63,7 +63,7 @@ remove torch/lib/dnnl.lib
 - `cd yolov5_obb`
 - `$env:PYTORCH_CUDA_ALLOC_CONF="max_split_size_mb:1024"`
 - `echo $env:PYTORCH_CUDA_ALLOC_CONF`
-- `python train.py --hyp "../hyperparameters edges v2.yaml" --data ../datasets/roboflow/data.yaml --epochs 2000 --batch-size 8 --img 1024 --device 0 --patience 300 --adam`
+- `python train.py --hyp "../hyperparameters edges v2.yaml" --data ../datasets/roboflow/data.yaml --epochs 2000 --batch-size 8 --img 1024 --device 0 --patience 150 --adam`
   - this hyperparameter config file doesnt contain the data so we dont need to update it
   - i used to use batch size 16 but for some reason i cant on my better gpu??? idk youd think i could use an even bigger batch size now but i guess not
   - to resume, add `--resume`

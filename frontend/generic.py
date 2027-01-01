@@ -217,7 +217,6 @@ class Icons:
     __base = "assets/images/icons"
 
     icon = "assets/images/inspo1.png"
-    app_splash = "assets/images/app_splash.png"
     splash = "assets/images/splash.png"
 
     # https://thenounproject.com/browse/collection-icon/website-library-79202/

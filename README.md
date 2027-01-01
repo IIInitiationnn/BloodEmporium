@@ -64,6 +64,7 @@ A [video guide](https://www.youtube.com/watch?v=3GFwQaB06Ug) is available for a 
 - Summary of unlockables obtained after running.
 
 ## Known Issues
+- With changes to the bloodweb UI/UX in Patch 10.3.0, on the first 30 levels of a new character (with prompts to click to continue), the app will get stuck. It is recommended to progress these levels without Blood Emporium.
 - Windows Defender and some other antivirus applications may report a threat. This is due to a library used to
   compile the application. You should be able to configure your antivirus to ignore this.
   To document that this software contains no malicious content, here are some threads detailing the problem:

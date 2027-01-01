@@ -45,9 +45,6 @@ venv/Lib/site-packages/torch/nn/modules/upsampling.py Class BasePredictor self.a
 
 TODOs
 - atomic saves
-- issues with my own custom icon pack - more training data
-- issues with black smokey pack (https://discord.com/channels/1016471051187802333/1208286052054470676) - more training data
-- issues with vanilla even - just the snowy background interfering badly
 - reorder steve and nancy perks between ash and yui instead of being in generic position
 - put path in settings under "custom icons" checkbox so vanilla users dont have to do anything
 - train bp balance ocr (maybe easyocr quicker?)
